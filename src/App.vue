@@ -1,4 +1,5 @@
 <script setup>
+const BASE = import.meta.env.BASE_URL
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import FigureCard from './components/FigureCard.vue'
 import EChart from './components/EChart.vue'
@@ -17,8 +18,8 @@ const sections = [
     title: '一、数据清洗',
     note: '20,000 行原始记录，剔除 17 条经纬度空值与 205 条低频用户记录，得到 19,778 条有效记录，覆盖 202 位用户。',
     items: [
-      { src: '/figures/fig_hour_distribution.png', title: '24 小时记录分布', desc: '清洗后数据在各小时的记录量变化。' },
-      { src: '/figures/fig_user_summary.png',      title: '用户维度概览',   desc: '单用户统计汇总。' },
+      { src: BASE + 'figures/fig_hour_distribution.png', title: '24 小时记录分布', desc: '清洗后数据在各小时的记录量变化。' },
+      { src: BASE + 'figures/fig_user_summary.png',      title: '用户维度概览',   desc: '单用户统计汇总。' },
     ],
   },
   {
@@ -26,9 +27,9 @@ const sections = [
     title: '二、出行判定',
     note: '速度阈值粗筛 → 逐用户 KMeans 聚类 → 距离与时长规则精判，三步定下每个点属于出行还是驻留。',
     items: [
-      { src: '/figures/fig_speed_distribution.png', title: '移动速度分布',   desc: '阶段1 的判定依据：含大量静止记录，速度中位数为 0。' },
-      { src: '/figures/fig_sse_curve.png',          title: 'KMeans 肘部曲线', desc: '阶段2 的选参依据：200 位用户各自的 K–SSE 曲线。' },
-      { src: '/figures/fig_stage3_pie.png',         title: '驻留 / 出行占比', desc: '阶段3 结果：驻留 10,697 点，出行 9,081 点。' },
+      { src: BASE + 'figures/fig_speed_distribution.png', title: '移动速度分布',   desc: '阶段1 的判定依据：含大量静止记录，速度中位数为 0。' },
+      { src: BASE + 'figures/fig_sse_curve.png',          title: 'KMeans 肘部曲线', desc: '阶段2 的选参依据：200 位用户各自的 K–SSE 曲线。' },
+      { src: BASE + 'figures/fig_stage3_pie.png',         title: '驻留 / 出行占比', desc: '阶段3 结果：驻留 10,697 点，出行 9,081 点。' },
     ],
   },
   {
@@ -36,10 +37,10 @@ const sections = [
     title: '三、结果分析',
     note: '在判定结果之上做业务侧统计：去哪、怎么去、什么时候人多。',
     items: [
-      { src: '/figures/fig_purpose_bar.png',      title: '出行目的分布',   desc: '居住 7,026、购物 2,990、旅游 294（分母为匹配上 POI 的 10,310 个驻留点）。' },
-      { src: '/figures/fig_mode_bar.png',         title: '出行方式分布',   desc: '公交 6,668、其他 1,640、地铁 773。' },
-      { src: '/figures/fig_heatmap_by_hour.png',  title: '分时人流热力图', desc: '按小时切分的网格热度。' },
-      { src: '/figures/fig_flow_all.png',         title: '全时段人流分布', desc: '不区分小时的汇总热度。' },
+      { src: BASE + 'figures/fig_purpose_bar.png',      title: '出行目的分布',   desc: '居住 7,026、购物 2,990、旅游 294（分母为匹配上 POI 的 10,310 个驻留点）。' },
+      { src: BASE + 'figures/fig_mode_bar.png',         title: '出行方式分布',   desc: '公交 6,668、其他 1,640、地铁 773。' },
+      { src: BASE + 'figures/fig_heatmap_by_hour.png',  title: '分时人流热力图', desc: '按小时切分的网格热度。' },
+      { src: BASE + 'figures/fig_flow_all.png',         title: '全时段人流分布', desc: '不区分小时的汇总热度。' },
     ],
   },
 ]
@@ -70,8 +71,8 @@ const baseAxis = {
 onMounted(async () => {
   try {
     const [modes, purposes] = await Promise.all([
-      fetch('/data/mode_result.json').then((r) => r.json()),
-      fetch('/data/purpose_result.json').then((r) => r.json()),
+      fetch(BASE + 'data/mode_result.json').then((r) => r.json()),
+      fetch(BASE + 'data/purpose_result.json').then((r) => r.json()),
     ])
 
     // 1. 出行方式：环形图
@@ -358,3 +359,4 @@ onBeforeUnmount(() => {
   }
 }
 </style>
+
